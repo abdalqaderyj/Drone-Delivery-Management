@@ -1,0 +1,55 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: drone-delivery-management
+  
+  data:
+    mongodb:
+      uri: ${MONGO_URI:mongodb://localhost:27017/dronedb}
+      auto-index-creation: true
+  
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+    time-zone: UTC
+
+# JWT Configuration
+jwt:
+  secret: ${JWT_SECRET:default-secret-key-change-in-production-minimum-256-bits-required}
+  expiration-minutes: ${JWT_EXP_MIN:60}
+
+# Drone Delivery Business Configuration
+drone:
+  pickup-radius-meters: ${PICKUP_RADIUS_METERS:100}
+  avg-speed-mps: ${AVG_SPEED_MPS:10}
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.company.drone: DEBUG
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n'
+
+# Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+# OpenAPI/Swagger Configuration
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  show-actuator: false
