@@ -16,8 +16,8 @@ A production-quality backend system for managing drone delivery operations, buil
 
 ## Technology Stack
 
-- **Language**: Java 17
-- **Framework**: Spring Boot 3.x
+- **Language**: Java 11
+- **Framework**: Spring Boot 2.7.18
 - **Security**: Spring Security with JWT (HS256)
 - **Database**: MongoDB
 - **Build Tool**: Maven
@@ -48,7 +48,7 @@ A production-quality backend system for managing drone delivery operations, buil
 
 ### Prerequisites
 
-- Java 17 or higher
+- Java 11 or higher
 - Maven 3.8+
 - Docker & Docker Compose (for containerized deployment)
 - MongoDB 7.0+ (if running locally without Docker)

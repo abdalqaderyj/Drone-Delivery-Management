@@ -1,7 +1,7 @@
 package com.company.drone.dto.request;
 
 import com.company.drone.model.embedded.LatLon;
-import jakarta.validation.Valid;
+import javax.validation.Valid;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

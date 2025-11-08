@@ -59,32 +59,32 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 // Disable CSRF for stateless API
-                .csrf(AbstractHttpConfigurer::disable)
+                .csrf().disable()
                 
                 // Configure authorization rules
-                .authorizeHttpRequests(auth -> auth
+                .authorizeRequests()
                         // Public endpoints
-                        .requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
-                        .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
-                        .requestMatchers("/actuator/health", "/actuator/info").permitAll()
+                        .antMatchers(HttpMethod.POST, "/auth/login").permitAll()
+                        .antMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
+                        .antMatchers("/actuator/health", "/actuator/info").permitAll()
                         
                         // Enduser endpoints
-                        .requestMatchers("/orders/**").hasRole("ENDUSER")
+                        .antMatchers("/orders/**").hasRole("ENDUSER")
                         
                         // Drone endpoints
-                        .requestMatchers("/drones/**").hasRole("DRONE")
+                        .antMatchers("/drones/**").hasRole("DRONE")
                         
                         // Admin endpoints
-                        .requestMatchers("/admin/**").hasRole("ADMIN")
+                        .antMatchers("/admin/**").hasRole("ADMIN")
                         
                         // All other requests require authentication
                         .anyRequest().authenticated()
-                )
+                .and()
                 
                 // Stateless session management (JWT-based)
-                .sessionManagement(session -> 
-                        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-                )
+                .sessionManagement()
+                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+                .and()
                 
                 // Add JWT filter before Spring Security's authentication filter
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);

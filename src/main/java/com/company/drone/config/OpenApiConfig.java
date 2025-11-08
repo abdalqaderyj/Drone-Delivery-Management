@@ -34,28 +34,23 @@ import org.springframework.context.annotation.Configuration;
         info = @Info(
                 title = "Drone Delivery Management API",
                 version = "1.0.0",
-                description = """
-                        RESTful API for managing drone delivery operations.
-                        
-                        ## Features
-                        - JWT-based authentication (passwordless for assessment)
-                        - Role-based access control (ADMIN, ENDUSER, DRONE)
-                        - Real-time drone tracking with heartbeat updates
-                        - Order lifecycle management (create, assign, pickup, deliver, fail, cancel)
-                        - Broken drone handoff with location-based reassignment
-                        - Admin operations for monitoring and intervention
-                        
-                        ## Authentication
-                        1. Obtain a JWT token via POST /auth/login with {"name": "...", "type": "ADMIN|ENDUSER|DRONE"}
-                        2. Include the token in all subsequent requests: Authorization: Bearer <token>
-                        
-                        ## Business Rules
-                        - A drone can hold at most one job at a time
-                        - Endusers can cancel orders only when PENDING or ASSIGNED
-                        - Broken drones release orders back to PENDING with handoff location
-                        - Pickup requires drone to be within configured radius of origin/handoff location
-                        - ETA is calculated using Haversine distance and configured average speed
-                        """,
+                description = "RESTful API for managing drone delivery operations.\n\n" +
+                        "## Features\n" +
+                        "- JWT-based authentication (passwordless for assessment)\n" +
+                        "- Role-based access control (ADMIN, ENDUSER, DRONE)\n" +
+                        "- Real-time drone tracking with heartbeat updates\n" +
+                        "- Order lifecycle management (create, assign, pickup, deliver, fail, cancel)\n" +
+                        "- Broken drone handoff with location-based reassignment\n" +
+                        "- Admin operations for monitoring and intervention\n\n" +
+                        "## Authentication\n" +
+                        "1. Obtain a JWT token via POST /auth/login with {\"name\": \"...\", \"type\": \"ADMIN|ENDUSER|DRONE\"}\n" +
+                        "2. Include the token in all subsequent requests: Authorization: Bearer <token>\n\n" +
+                        "## Business Rules\n" +
+                        "- A drone can hold at most one job at a time\n" +
+                        "- Endusers can cancel orders only when PENDING or ASSIGNED\n" +
+                        "- Broken drones release orders back to PENDING with handoff location\n" +
+                        "- Pickup requires drone to be within configured radius of origin/handoff location\n" +
+                        "- ETA is calculated using Haversine distance and configured average speed",
                 contact = @Contact(
                         name = "Drone Delivery System",
                         email = "support@dronedelivery.example.com"
